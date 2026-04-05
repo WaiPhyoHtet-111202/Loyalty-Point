@@ -1,0 +1,16 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_loyalty_member_cashier_group,loyalty.member,model_loyalty_member,cashier_group,1,0,0,0
+access_loyalty_member_reporter_group,loyalty.member,model_loyalty_member,reporter_group,1,0,0,0
+access_loyalty_member_admin_group,loyalty.member,model_loyalty_member,admin_group,1,1,1,1
+
+access_state_code,state.code,model_state_code,,1,1,1,1
+access_township_code,township.code,model_township_code,,1,1,1,1
+access_nrc_type,nrc.type,model_nrc_type,,1,1,1,1
+access_member_card_type,member.card.type,model_member_card_type,,1,1,1,1
+access_member_card_line,member.card.line,model_member_card_line,,1,1,1,1
+access_merchant_merchant,merchant.merchant,model_merchant_merchant,,1,1,1,1
+access_branch_branch,branch.branch,model_branch_branch,,1,1,1,1
+access_cash_exchange_point,cash.exchange.point,model_cash_exchange_point,,1,1,1,1
+access_reward_point,reward.point,model_reward_point,,1,1,1,1
+access_point_transaction,point.transaction,model_point_transaction,,1,1,1,1
+access_confirmation_cancel,confirmation.cancel,model_confirmation_cancel,,1,1,1,1

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="reward_point_view_tree" model="ir.ui.view">
+        <field name="name">reward_point_view_tree</field>
+        <field name="model">reward.point</field>
+        <field name="arch" type="xml">
+            <list string="reward_point_tree">
+                <field name="name"/>
+                <field name="merchant_id"/>
+                <field name="branch_ids" widget="many2many_tags"/>
+                <field name="discount_percentage"/>
+                <field name="reward_point_percentage"/>
+            </list>
+        </field>
+    </record>
+    <record id="reward_point_view_form" model="ir.ui.view">
+        <field name="name">reward_point_view_form</field>
+        <field name="model">reward.point</field>
+        <field name="arch" type="xml">
+            <form string="reward_point_form">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="merchant_id"/>
+                            <field name="branch_ids" widget="many2many_tags"/>
+                        </group>
+                        <group>
+                            <field name="discount_percentage"/>
+                            <field name="reward_point_percentage"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="reward_point_view_action" model="ir.actions.act_window">
+        <field name="name">Reward Point Setting</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">reward.point</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

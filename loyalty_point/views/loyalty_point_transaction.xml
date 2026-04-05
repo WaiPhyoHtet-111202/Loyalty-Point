@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="loyalty_point_transaction_view_tree" model="ir.ui.view">
+        <field name="name">loyalty_point_transaction_view_tree</field>
+        <field name="model">point.transaction</field>
+        <field name="arch" type="xml">
+            <list string="loyalty_point_transaction_tree">
+                <field name="member_id"
+                       decoration-success="type in ['reward','plus']"
+                       decoration-danger="type in ['redeem','minus']"/>
+                <field name="merchant_id"
+                       decoration-success="type in ['reward','plus']"
+                       decoration-danger="type in ['redeem','minus']"/>
+                <field name="branch_id"
+                       decoration-success="type in ['reward','plus']"
+                       decoration-danger="type in ['redeem','minus']"/>
+                <field name="currency_id" optional="hide"/>
+                <field name="type"
+                       decoration-success="type in ['reward','plus']"
+                       decoration-danger="type in ['redeem','minus']"/>
+                <field name="total_points"
+                       decoration-success="type in ['reward','plus']"
+                       decoration-danger="type in ['redeem','minus']"/>
+            </list>
+        </field>
+    </record>
+    <record id="loyalty_point_history_view_form" model="ir.ui.view">
+        <field name="name">loyalty_point_history_view_form</field>
+        <field name="model">point.transaction</field>
+        <field name="arch" type="xml">
+            <form string="loyalty_point_history_form">
+                <header>
+                    <button name="action_confirm" type="object" string="Confirm" class="btn btn-success"
+                            invisible="state != 'draft'"/>
+                    <button name="action_wizard_cancel" type="object" string="Cancel" class="btn btn-danger"
+                            invisible="state != 'draft'"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="member_id"/>
+                            <field name="member_card_id"/>
+                            <field name="nrc"/>
+                            <field name="merchant_id"/>
+                            <field name="branch_id"/>
+                            <field name="currency_id" invisible="type not in ['reward','redeem']"/>
+                        </group>
+                        <group>
+                            <field name="type"/>
+                            <field name="reward_setting_id" invisible="type != 'reward'"/>
+                            <field name="total_spending_amount" invisible="type != 'reward'"/>
+                            <field name="discount_percentage" invisible="type != 'reward'"/>
+                            <field name="discount_amount" invisible="type != 'reward'"/>
+                            <field name="net_paid_amount" invisible="type != 'reward'"/>
+                            <field name="point_percentage" invisible="type != 'reward'"/>
+                            <field name="point" invisible="type != 'reward'"/>
+                            <field name="redeem_setting_id" invisible="type != 'redeem'"/>
+                            <field name="exchange_point" invisible="type != 'redeem'"/>
+                            <field name="exchange_cash" invisible="type != 'redeem'"/>
+                            <field name="adjustment_plus" invisible="type != 'plus'"/>
+                            <field name="adjustment_minus" invisible="type != 'minus'"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="loyalty_point_transaction_view_search" model="ir.ui.view">
+        <field name="name">loyalty_point_transaction_view_search</field>
+        <field name="model">point.transaction</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="member_id"/>
+                <field name="merchant_id"/>
+                <field name="branch_id"/>
+                <separator>
+                    <filter name="filter_reward" string="Reward Point" domain="[('type','=','reward')]"/>
+                    <filter name="filter_redeem" string="Redeem Point" domain="[('type','=','redeem')]"/>
+                    <filter name="filter_plus" string="Adjustment Plus" domain="[('type','=','plus')]"/>
+                    <filter name="filter_minus" string="Adjustment Minus" domain="[('type','=','minus')]"/>
+                </separator>
+                <separator>
+                    <filter name="filter_draft" string="Draft" domain="[('state','=','draft')]"/>
+                    <filter name="filter_confirm" string="Confirm" domain="[('state','=','confirm')]"/>
+                    <filter name="filter_cancel" string="Cancel" domain="[('state','=','cancel')]"/>
+                </separator>
+                <separator>
+                    <filter name="filter_lower_point" string="Lower Points" domain="[('total_points','&lt;',100000)]"/>
+                    <filter name="filter_higher_point" separator="Higher points"
+                            domain="[('total_points','&gt;',100000)]"/>
+                </separator>
+                <group>
+                    <filter name="filter_merchant" string="Merchant" domain="[]" context="{'group_by':'merchant_id'}"/>
+                    <filter name="filter_branch" string="Branch" domain="[]" context="{'group_by':'branch_id'}"/>
+                    <filter name="filter_type" string="Type" domain="[]" context="{'group_by':'type'}"/>
+                    <filter name="filter_state" string="State" domain="[]" context="{'group_by':'state'}"/>
+                    <filter name="filter_date" string="Create Date" domain="[]" context="{'group_by':'create_date'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="loyalty_point_view_action" model="ir.actions.act_window">
+        <field name="name">Point History</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">point.transaction</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

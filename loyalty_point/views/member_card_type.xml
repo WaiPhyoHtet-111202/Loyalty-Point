@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="member_card_type_view_tree" model="ir.ui.view">
+        <field name="name">member_card_type_view_tree</field>
+        <field name="model">member.card.type</field>
+        <field name="arch" type="xml">
+            <list string="member_card_type_tree">
+                <field name="name"/>
+                <field name="currency_id" optional="hide"/>
+                <field name="card_type"/>
+                <field name="limit_years"/>
+                <field name="member_fees"/>
+            </list>
+        </field>
+    </record>
+    <record id="member_card_type_action" model="ir.actions.act_window">
+        <field name="name">Member Card Type</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">member.card.type</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

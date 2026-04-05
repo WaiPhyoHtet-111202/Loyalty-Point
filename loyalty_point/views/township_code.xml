@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="township_code_view_tree" model="ir.ui.view">
+        <field name="name">township_code_view_tree</field>
+        <field name="model">township.code</field>
+        <field name="arch" type="xml">
+            <list string="township_code_tree" editable="bottom">
+                <field name="code_id"/>
+                <field name="name"/>
+            </list>
+        </field>
+    </record>
+    <record id="township_code_view_action" model="ir.actions.act_window">
+        <field name="name">Township Code</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">township.code</field>
+        <field name="view_mode">list</field>
+    </record>
+</odoo>

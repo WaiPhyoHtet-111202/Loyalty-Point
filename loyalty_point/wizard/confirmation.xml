@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="confirmation_view_form" model="ir.ui.view">
+        <field name="name">confirmation_view_form</field>
+        <field name="model">confirmation.cancel</field>
+        <field name="arch" type="xml">
+            <form string="confirmation_form">
+                <sheet>
+                    <group>
+                        <h1>Are you sure to cancel this record?</h1>
+                    </group>
+                </sheet>
+                <footer>
+                    <button name="action_cancel" type="object" string="Confirm" class="btn btn-success"/>
+                    <button string="Discard" special="cancel" class="btn btn-warning"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="cash_exchange_point_view_tree" model="ir.ui.view">
+        <field name="name">cash_exchange_point_view_tree</field>
+        <field name="model">cash.exchange.point</field>
+        <field name="arch" type="xml">
+            <list string="cash_exchange_point_tree">
+                <field name="name"/>
+                <field name="merchant_id"/>
+                <field name="branch_ids" widget="many2many_tags"/>
+                <field name="exchange_points"/>
+                <field name="exchange_kyats"/>
+            </list>
+        </field>
+    </record>
+    <record id="cash_exchange_point_view_form" model="ir.ui.view">
+        <field name="name">cash_exchange_point_view_form</field>
+        <field name="model">cash.exchange.point</field>
+        <field name="arch" type="xml">
+            <form string="cash_exchange_point_form">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="merchant_id"/>
+                            <field name="branch_ids" widget="many2many_tags"/>
+                        </group>
+                        <group>
+                            <field name="currency_id"/>
+                            <field name="exchange_points"/>
+                            <field name="exchange_kyats"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="cash_exchange_point_view_action" model="ir.actions.act_window">
+        <field name="name">Points to Cash</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">cash.exchange.point</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

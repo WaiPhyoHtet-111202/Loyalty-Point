@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="state_code_view_tree" model="ir.ui.view">
+        <field name="name">state_code_view_tree</field>
+        <field name="model">state.code</field>
+        <field name="arch" type="xml">
+            <list string="state_code_tree" editable="bottom">
+                <field name="code" class="text-start"/>
+            </list>
+        </field>
+    </record>
+    <record id="state_code_view_action" model="ir.actions.act_window">
+        <field name="name">State Code</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">state.code</field>
+        <field name="view_mode">list</field>
+    </record>
+</odoo>

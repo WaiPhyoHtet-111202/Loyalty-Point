@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="loyalty_member_view_tree" model="ir.ui.view">
+        <field name="name">loyalty_member_view_tree</field>
+        <field name="model">loyalty.member</field>
+        <field name="arch" type="xml">
+            <list string="loyalty_member_tree">
+                <field name="name"/>
+                <field name="nrc_type" optional="hide"/>
+                <field name="nrc"/>
+                <field name="phone"/>
+                <field name="email"/>
+                <field name="total_points"/>
+                <field name="membership_level"/>
+            </list>
+        </field>
+    </record>
+    <record id="loyalty_member_view_form" model="ir.ui.view">
+        <field name="name">loyalty_member_view_form</field>
+        <field name="model">loyalty.member</field>
+        <field name="arch" type="xml">
+            <form string="loyalty_member_form">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <div class="d-flex flex-column">
+                                <field name="nrc_type" widget="radio" options="{'horizontal': True}"
+                                       nolabel="1"/>
+                                <div class="d-flex" invisible="nrc_type == 'other'">
+                                    <field name="state_code_id" placeholder="State" class="me-1"
+                                           style="flex: 1 1 60px;"/>
+                                    <field name="township_code_id" placeholder="Township" class="me-1"
+                                           style="flex: 2 1 100px;"/>
+                                    <field name="nrc_type_id" placeholder="Type" class="me-1" style="flex: 1 1 60px;"/>
+                                    <field name="nrc_number" placeholder="No." style="flex: 3 1 120px;"/>
+                                </div>
+                            </div>
+                            <field name="other_nrc" invisible="nrc_type == 'nrc'"/>
+                            <field name="date_of_birth"/>
+                            <field name="age"/>
+                            <field name="gender"/>
+                        </group>
+                        <group>
+                            <field name="phone" widget="phone"/>
+                            <field name="email" widget="email"/>
+                            <label for="street" string="Private Address"/>
+                            <div class="o_address_format">
+                                <field name="country_id" placeholder="Country" class="o_address_country"/>
+                                <field name="street" placeholder="Street..."/>
+                                <field name="city" placeholder="City" class="o_address_city"/>
+                                <field name="state_id" class="o_address_state" placeholder="State"
+                                       domain="[('country_id','=',country_id)]"/>
+                            </div>
+                            <field name="total_points"/>
+                            <field name="membership_level"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Member Card">
+                            <field name="member_card_line_ids">
+                                <list editable="bottom">
+                                    <field name="card_number"/>
+                                    <field name="card_id"/>
+                                    <field name="card_type"/>
+                                    <field name="start_date"/>
+                                    <field name="expire_date"/>
+                                    <field name="is_active"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Employee Information">
+                            <group>
+                                <field name="employee_id"/>
+                                <field name="department_id"/>
+                                <field name="reporter_id"/>
+                                <field name="create_date"/>
+                            </group>
+                        </page>
+                        <page string="Point History">
+                            <field name="point_history_ids"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="loyalty_member_search_view" model="ir.ui.view">
+        <field name="name">loyalty_member_search_view</field>
+        <field name="model">loyalty.member</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" string="Member Name"/>
+                <field name="nrc" string="Nrc"/>
+                <field name="membership_level" string="Membership Level"/>
+                <field name="phone" string="Phone"/>
+                <field name="email" string="Email"/>
+                <field name="nrc_number" string="Nrc Number"/>
+                <separator>
+                    <filter name="filter_gender" string="Male" domain="[('gender','=','male')]"/>
+                    <filter name="filter_gender" string="Female" domain="[('gender','=','female')]"/>
+                </separator>
+                <separator>
+                    <filter name="filter_membership_level" string="Silver" domain="[('membership_level','=','Silver')]"/>
+                    <filter name="filter_membership_level" string="Gold" domain="[('membership_level','=','Gold')]"/>
+                    <filter name="filter_membership_level" string="Platinum" domain="[('membership_level','=','Platinum')]"/>
+                    <filter name="filter_membership_level" string="Diamond" domain="[('membership_level','=','Diamond')]"/>
+                    <filter name="filter_membership_level" string="Black" domain="[('membership_level','=','Black')]"/>
+                </separator>
+                <separator>
+                    <filter name="filter_create_date" string="Create Date" date="create_date"/>
+                </separator>
+                <separator>
+                    <filter name="filter_last_three_month" string="Last 3 months" domain="[('create_date','>=',context_today() - relativedelta(months=3))]"/>
+                </separator>
+                <group>
+                    <filter name="nrc_type" string="Nrc Type" domain="[]" context="{'group_by': 'nrc_type'}"/>
+                    <filter name="state_code_id" string="NRC" domain="[]" context="{'group_by' : 'state_code_id'}"/>
+                    <filter name="membership_level" string="Membership Level" domain="[]" context="{'group_by' : 'membership_level'}"/>
+                    <filter name="state_id" string="State" domain="[]" context="{'group_by' : 'state_id'}"/>
+                    <filter name="created_date" string="Create Date" domain="[]" context="{'group_by' : 'create_date'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="loyalty_member_view_action" model="ir.actions.act_window">
+        <field name="name">Member</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">loyalty.member</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

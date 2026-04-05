@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="merchant_view_form" model="ir.ui.view">
+        <field name="name">merchant_view_form</field>
+        <field name="model">merchant.merchant</field>
+        <field name="arch" type="xml">
+            <form string="merchant_form">
+                <sheet>
+                    <field name="image_1920" widget="image" class="oe_avatar"
+                           options="{'preview_image' : 'image_128'}"/>
+                    <group>
+                        <field name="name"/>
+                    </group>
+                    <notebook>
+                        <page string="Branch">
+                            <field name="branch_ids">
+                                <list editable="bottom">
+                                    <field name="name"/>
+                                    <field name="category"/>
+                                    <field name="phone"/>
+                                    <field name="country_id"/>
+                                    <field name="state_id"/>
+                                    <field name="city"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="merchant_view_kanban" model="ir.ui.view">
+        <field name="name">merchant_view_kanban</field>
+        <field name="model">merchant.merchant</field>
+        <field name="arch" type="xml">
+            <kanban class="o_hr_employee_kanban" sample="1">
+                <field name="name"/>
+                <field name="image_128"/>
+                <field name="branch_ids"/>
+                <templates>
+                    <t t-name="card" class="flex-row p-2">
+                        <aside class="o_kanban_aside_full">
+                            <t t-if="record.image_1024.raw_value">
+                                <field name="image_1024" widget="background_image"
+                                       options="{'zoom': true, 'zoom_delay': 1000, 'preview_image':'image_128'}"
+                                       class="d-block position-relative"/>
+                            </t>
+                        </aside>
+                        <main class="ms-2">
+                            <div>
+                                <field class="fw-bold fs-5" name="name" placeholder="Merchant Name"/>
+                            </div>
+                            <field name="branch_ids" widget="many2many_tags"/>
+                        </main>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+    <record id="merchant_view_action" model="ir.actions.act_window">
+        <field name="name">merchant_view_action</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">merchant.merchant</field>
+        <field name="view_mode">kanban,list,form</field>
+    </record>
+</odoo>

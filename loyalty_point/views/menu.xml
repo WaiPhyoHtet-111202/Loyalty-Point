@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <!-- This Menu Item will appear in the Upper bar, That's why It needs NO parent or action -->
+    <menuitem id="loyalty_point_root" name="Loyalty Point">
+        <menuitem id="member_category" name="Member Category" sequence="1">
+            <menuitem id="loyalty_member_category" name="Loyalty Member" action="loyalty_point.loyalty_member_view_action" sequence="1"/>
+            <menuitem id="member_card_type_category" name="Member Card Type" action="loyalty_point.member_card_type_action" sequence="2" groups="admin_group"/>
+            <menuitem id="member_card_line_category" name="Member Card" action="loyalty_point.member_card_line_view_action" sequence="3" groups="admin_group"/>
+        </menuitem>
+        <menuitem id="points_category" name="Points Category" sequence="2">
+            <menuitem id="loyalty_point_transaction_category" name="Point History" action="loyalty_point.loyalty_point_view_action" sequence="1"/>
+            <menuitem id="cash_exchange_point_category" name="Cash Exchange Point Setting" action="loyalty_point.cash_exchange_point_view_action" sequence="2" groups="admin_group"/>
+            <menuitem id="reward_point_setting_category" name="Reward Point Setting" action="loyalty_point.reward_point_view_action" sequence="3" groups="admin_group"/>
+        </menuitem>
+        <menuitem id="dashboard_category" name="Dashboard" action="loyalty_point.my_client_action" sequence="3"/>
+        <menuitem id="configuration_category" name="Configuration" sequence="4">
+            <menuitem id="merchant_category" name="Merchant" action="loyalty_point.merchant_view_action" sequence="1" groups="admin_group"/>
+            <menuitem id="branch_category" name="Branch" action="loyalty_point.branch_view_action" sequence="2" groups="admin_group"/>
+            <menuitem id="state_code_category" name="State Code" action="loyalty_point.state_code_view_action" sequence="3" groups="admin_group"/>
+            <menuitem id="township_code_category" name="Township Code" action="loyalty_point.township_code_view_action" sequence="4" groups="admin_group"/>
+            <menuitem id="nrc_type_category" name="Nrc Type" action="loyalty_point.nrc_type_view_action" sequence="5" groups="admin_group"/>
+            <menuitem id="hr_employee_category" name="Employee" action="hr.open_view_employee_list_my" sequence="6" groups="admin_group"/>
+        </menuitem>
+    </menuitem>
+</odoo>

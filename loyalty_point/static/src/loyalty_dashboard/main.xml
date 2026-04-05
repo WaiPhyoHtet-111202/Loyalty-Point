@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+    <t t-name="loyalty_point.clientaction">
+        <div class="bg-gray-200 overflow-y-auto d-flex flex-column gap-3" style="max-height: 600px;">
+            <KPI members="state.members" active_card="state.active_cards" point_history="state.point_history"/>
+            <Performance point_history="state.point_history"/>
+        </div>
+    </t>
+</templates>

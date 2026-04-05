@@ -1,0 +1,1 @@
+from . import member_point_history_report
